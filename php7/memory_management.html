@@ -1,42 +1,30 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html>
 
-
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en" data-content_root="../">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    
-    <title>Memory management &mdash; PHP Internals Book</title>
-    
-    <link rel="stylesheet" href="../_static/haiku.css" type="text/css" />
-    <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-    <link rel="stylesheet" href="../_static/style.css" type="text/css" />
-    
-    <script type="text/javascript">
-      var DOCUMENTATION_OPTIONS = {
-        URL_ROOT:    '../',
-        VERSION:     '1.0',
-        COLLAPSE_INDEX: false,
-        FILE_SUFFIX: '.html',
-        HAS_SOURCE:  true
-      };
-    </script>
-    <script type="text/javascript" src="../_static/jquery.js"></script>
-    <script type="text/javascript" src="../_static/underscore.js"></script>
-    <script type="text/javascript" src="../_static/doctools.js"></script>
-    <link rel="top" title="PHP Internals Book" href="../index.html" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Memory management &#8212; PHP Internals Book</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/haiku.css?v=fce32b03" />
+    <link rel="stylesheet" type="text/css" href="../_static/style.css?v=38da9290" />
+    <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Zend Memory Manager" href="memory_management/zend_memory_manager.html" />
-    <link rel="prev" title="Registering and using PHP functions" href="extensions_design/php_functions.html" /> 
-  </head>
-  <body>
-      <div class="header"><h1 class="heading"><a href="../index.html">
+    <link rel="prev" title="Zend Extensions" href="extensions_design/zend_extensions.html" /> 
+  </head><body>
+      <div class="header" role="banner"><h1 class="heading"><a href="../index.html">
           <span>PHP Internals Book</span></a></h1>
         <h2 class="heading"><span>Memory management</span></h2>
       </div>
-      <div class="topnav">
+      <div class="topnav" role="navigation" aria-label="Top">
       
         <p>
-        «&#160;&#160;<a href="extensions_design/php_functions.html">Registering and using PHP functions</a>
+        «&#160;&#160;<a href="extensions_design/zend_extensions.html">Zend Extensions</a>
         &#160;&#160;::&#160;&#160;
         <a class="uplink" href="../index.html">Contents</a>
         &#160;&#160;::&#160;&#160;
@@ -44,13 +32,13 @@
         </p>
 
       </div>
-      <div class="content">
+      <div class="content" role="main">
         
         
-  <div class="section" id="memory-management">
-<h1>Memory management<a class="headerlink" href="#memory-management" title="Permalink to this headline">¶</a></h1>
+  <section id="memory-management">
+<h1>Memory management<a class="headerlink" href="#memory-management" title="Link to this heading">¶</a></h1>
 <p>C programmers usually have to deal with memory by hand. With dynamic memory, the programmer allocates memory when
-needing and frees it when finished. Failing to free dynamic memory leads to a &#8220;memory leak&#8221;, which may or may not be a
+needing and frees it when finished. Failing to free dynamic memory leads to a “memory leak”, which may or may not be a
 bad thing. In the case of PHP, as the process could live for a virtually infinite amount of time, creating a memory leak
 will be dramatic. In any situation, leaking memory really translates to poorly and badly designed programs that cannot
 be trusted.
@@ -61,14 +49,14 @@ memory, and the OS itself as well.</p>
 That will lead for sure to a crash, or worse an exploitable security issue. There are no magical things like
 auto-resizeable areas with the C language. You must clearly tell the machine (and the CPU) what you want it to do. No
 guess, no magic, no automation of any kind (like garbage collection).</p>
-<p>PHP&#8217;s got a very specific memory model, and provides its own layer over the traditionnal libc&#8217;s dynamic memory
+<p>PHP’s got a very specific memory model, and provides its own layer over the traditional libc’s dynamic memory
 allocator. This layer is called <strong>Zend Memory Manager</strong>.</p>
 <p>This chapter explains you what Zend Memory Manager is, how you must use it, and what you must/must not do with it.
-After that, we&#8217;ll quickly introduce you to specific tools used in the C area to debug dynamic memory.</p>
+After that, we’ll quickly introduce you to specific tools used in the C area to debug dynamic memory.</p>
 <div class="admonition note">
-<p class="first admonition-title">Note</p>
-<p class="last">If you need, please get some (possibly strong) knowledge about C memory allocation classes (static vs
-dynamic memory), and about libc&#8217;s allocator.</p>
+<p class="admonition-title">Note</p>
+<p>If you need, please get some (possibly strong) knowledge about C memory allocation classes (static vs
+dynamic memory), and about libc’s allocator.</p>
 </div>
 <p>Contents:</p>
 <div class="toctree-wrapper compound">
@@ -77,13 +65,16 @@ dynamic memory), and about libc&#8217;s allocator.</p>
 <li class="toctree-l2"><a class="reference internal" href="memory_management/zend_memory_manager.html#the-two-main-kind-of-dynamic-memory-pools-in-php">The two main kind of dynamic memory pools in PHP</a></li>
 <li class="toctree-l2"><a class="reference internal" href="memory_management/zend_memory_manager.html#zend-memory-manager-api">Zend Memory Manager API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="memory_management/zend_memory_manager.html#zend-memory-manager-debugging-shields">Zend Memory Manager debugging shields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="memory_management/zend_memory_manager.html#lifecycle">Lifecycle</a></li>
 <li class="toctree-l2"><a class="reference internal" href="memory_management/zend_memory_manager.html#zendmm-internal-design">ZendMM internal design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="memory_management/zend_memory_manager.html#hooking-into-the-zendmm">Hooking into the ZendMM</a></li>
 <li class="toctree-l2"><a class="reference internal" href="memory_management/zend_memory_manager.html#common-errors-and-mistakes">Common errors and mistakes</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="memory_management/memory_debugging.html">Debugging memory</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="memory_management/memory_debugging.html#a-quick-note-about-valgrind">A quick note about valgrind</a></li>
 <li class="toctree-l2"><a class="reference internal" href="memory_management/memory_debugging.html#before-starting">Before starting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="memory_management/memory_debugging.html#runtime-zendmm-debugging">Runtime ZendMM debugging</a></li>
 <li class="toctree-l2"><a class="reference internal" href="memory_management/memory_debugging.html#memory-leak-detection-example">Memory leak detection example</a></li>
 <li class="toctree-l2"><a class="reference internal" href="memory_management/memory_debugging.html#buffer-overflow-underflow-detection">Buffer overflow/underflow detection</a></li>
 <li class="toctree-l2"><a class="reference internal" href="memory_management/memory_debugging.html#conclusions">Conclusions</a></li>
@@ -91,14 +82,14 @@ dynamic memory), and about libc&#8217;s allocator.</p>
 </li>
 </ul>
 </div>
-</div>
+</section>
 
 
       </div>
-      <div class="bottomnav">
+      <div class="bottomnav" role="navigation" aria-label="Bottom">
       
         <p>
-        «&#160;&#160;<a href="extensions_design/php_functions.html">Registering and using PHP functions</a>
+        «&#160;&#160;<a href="extensions_design/zend_extensions.html">Zend Extensions</a>
         &#160;&#160;::&#160;&#160;
         <a class="uplink" href="../index.html">Contents</a>
         &#160;&#160;::&#160;&#160;

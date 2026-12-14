@@ -1,66 +1,53 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html>
 
-
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en" data-content_root="../../">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    
-    <title>Strings management &mdash; PHP Internals Book</title>
-    
-    <link rel="stylesheet" href="../../_static/haiku.css" type="text/css" />
-    <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-    <link rel="stylesheet" href="../../_static/style.css" type="text/css" />
-    
-    <script type="text/javascript">
-      var DOCUMENTATION_OPTIONS = {
-        URL_ROOT:    '../../',
-        VERSION:     '1.0',
-        COLLAPSE_INDEX: false,
-        FILE_SUFFIX: '.html',
-        HAS_SOURCE:  true
-      };
-    </script>
-    <script type="text/javascript" src="../../_static/jquery.js"></script>
-    <script type="text/javascript" src="../../_static/underscore.js"></script>
-    <script type="text/javascript" src="../../_static/doctools.js"></script>
-    <link rel="top" title="PHP Internals Book" href="../../index.html" />
-    <link rel="up" title="Internal types" href="../internal_types.html" />
-    <link rel="next" title="Strings management: zend_string" href="strings/zend_strings.html" />
-    <link rel="prev" title="Basic structure" href="zvals/basic_structure.html" /> 
-  </head>
-  <body>
-      <div class="header"><h1 class="heading"><a href="../../index.html">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Strings &#8212; PHP Internals Book</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/haiku.css?v=fce32b03" />
+    <link rel="stylesheet" type="text/css" href="../../_static/style.css?v=38da9290" />
+    <script src="../../_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="The zend_string API" href="strings/zend_strings.html" />
+    <link rel="prev" title="Internal types" href="../internal_types.html" /> 
+  </head><body>
+      <div class="header" role="banner"><h1 class="heading"><a href="../../index.html">
           <span>PHP Internals Book</span></a></h1>
-        <h2 class="heading"><span>Strings management</span></h2>
+        <h2 class="heading"><span>Strings</span></h2>
       </div>
-      <div class="topnav">
+      <div class="topnav" role="navigation" aria-label="Top">
       
         <p>
-        «&#160;&#160;<a href="zvals/basic_structure.html">Basic structure</a>
+        «&#160;&#160;<a href="../internal_types.html">Internal types</a>
         &#160;&#160;::&#160;&#160;
         <a class="uplink" href="../../index.html">Contents</a>
         &#160;&#160;::&#160;&#160;
-        <a href="strings/zend_strings.html">Strings management: zend_string</a>&#160;&#160;»
+        <a href="strings/zend_strings.html">The zend_string API</a>&#160;&#160;»
         </p>
 
       </div>
-      <div class="content">
+      <div class="content" role="main">
         
         
-  <div class="section" id="strings-management">
-<h1>Strings management<a class="headerlink" href="#strings-management" title="Permalink to this headline">¶</a></h1>
-<p>Any program needs to manage strings. Managing is like allocating, searching, concatenating, extending, shrinking etc..</p>
-<p>Many operations are needed with strings. Although the C standard library provides many functions for such a goal,
-C classical strings, aka <tt class="docutils literal"><span class="pre">char</span> <span class="pre">*</span></tt> (or <tt class="docutils literal"><span class="pre">char</span> <span class="pre">[]</span></tt>) are usually a little bit weak to use as-is in a strong program
-like PHP is.</p>
-<p>Thus, PHP designed a layer on top of C strings: <tt class="docutils literal"><span class="pre">zend_strings</span></tt>. Also, anoter API exists that implements common string
-operations both for C classical strings, or for <tt class="docutils literal"><span class="pre">zend_strings</span></tt>: <tt class="docutils literal"><span class="pre">smart_str</span></tt> API.</p>
+  <section id="strings">
+<h1>Strings<a class="headerlink" href="#strings" title="Link to this heading">¶</a></h1>
+<p>Rather than using a plain <code class="docutils literal notranslate"><span class="pre">char</span> <span class="pre">*</span></code> pointer, PHP uses a custom <code class="docutils literal notranslate"><span class="pre">zend_string</span></code> type to
+represent strings. This chapter discusses how to work with this structure, as well as various
+string-related utilities.</p>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="strings/zend_strings.html">Strings management: zend_string</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="strings/zend_strings.html#structure-and-access-macros">Structure and access macros</a></li>
-<li class="toctree-l2"><a class="reference internal" href="strings/zend_strings.html#using-zend-string-api">Using zend_string API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="strings/zend_strings.html">The zend_string API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="strings/zend_strings.html#structure">Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="strings/zend_strings.html#string-accessors">String accessors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="strings/zend_strings.html#memory-management">Memory management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="strings/zend_strings.html#other-operations">Other operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="strings/zend_strings.html#interned-strings">Interned strings</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="strings/smart_str.html">smart_str API</a><ul>
@@ -69,24 +56,24 @@ operations both for C classical strings, or for <tt class="docutils literal"><sp
 <li class="toctree-l2"><a class="reference internal" href="strings/smart_str.html#smart-str-specific-tricks">smart_str specific tricks</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="strings/printing_functions.html">PHP&#8217;s custom printf functions</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="strings/printing_functions.html#traditionnal-use">Traditionnal use</a></li>
+<li class="toctree-l1"><a class="reference internal" href="strings/printing_functions.html">PHP’s custom printf functions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="strings/printing_functions.html#traditional-use">Traditional use</a></li>
 </ul>
 </li>
 </ul>
 </div>
-</div>
+</section>
 
 
       </div>
-      <div class="bottomnav">
+      <div class="bottomnav" role="navigation" aria-label="Bottom">
       
         <p>
-        «&#160;&#160;<a href="zvals/basic_structure.html">Basic structure</a>
+        «&#160;&#160;<a href="../internal_types.html">Internal types</a>
         &#160;&#160;::&#160;&#160;
         <a class="uplink" href="../../index.html">Contents</a>
         &#160;&#160;::&#160;&#160;
-        <a href="strings/zend_strings.html">Strings management: zend_string</a>&#160;&#160;»
+        <a href="strings/zend_strings.html">The zend_string API</a>&#160;&#160;»
         </p>
 
       </div>
